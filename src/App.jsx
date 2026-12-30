@@ -1,19 +1,16 @@
 
 import { BrowserRouter, Navigate, Routes } from "react-router-dom"
-import { useContext } from "react"
-import { AppContext } from "./context/AppContext" // Your context
 import Expence from "./pages/Expence"
 import Income from "./pages/Income"
 import Signup from "./pages/Signup"
 import Login from "./pages/Login"
 import Category from "./pages/Category"
 import { Route } from "react-router-dom"
-import React from 'react'
+import Recovery from "./pages/Recovery"
 import Home from "./pages/Home"
 import Filter from "./pages/Filter"
 import { Toaster } from "react-hot-toast"
 import Contact from "./pages/Contact"
-import Dashboard from "./components/Dashboard"
 import AboutUs from "./pages/AboutUs"
 import LandingPage from "./pages/LandingPage"
 
@@ -43,6 +40,8 @@ function App() {
           } />
           
           {/* Auth Routes - only for non-authenticated users */}
+          <Route path="/forgot-password" element={<Recovery key="forgot" />} />
+          <Route path="/reset-password" element={<Recovery key="reset" reset />} />
           <Route path="/login" element={
             <PublicRoute>
               <Login />

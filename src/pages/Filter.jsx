@@ -1,135 +1,174 @@
-import React, { use } from 'react'
-import { useState } from 'react'
-import Dashboard from '../components/Dashboard'
-import UseUser from '../hooks/UseUser'
-import TransactionInfoCard from "../components/TransactionInfoCard";
-import axiosConfig from '../util/axiosConfig';
-import API_ENDPOINTS from '../util/apiEndpoints';
-import toast from 'react-hot-toast';
-import moment from 'moment';
-
+import { useState } from "react";
+import Dashboard from "../components/Dashboard";
+import UseUser from "../hooks/UseUser";
+import { Rows } from "../components/RecordBook";
+import axiosConfig from "../util/axiosConfig";
+import API_ENDPOINTS from "../util/apiEndpoints";
+import toast from "react-hot-toast";
 
 const Filter = () => {
   UseUser();
 
-  const [type, setType] = useState('income');
-  const [startDate, setStartDate] = useState('');
-  const [endDate, setEndDate] = useState('');
-  const [sortOrder, setSortOrder] = useState('asc');
-  const [keyword, setKeyword] = useState('');
-  const [sortField, setSortField] = useState('date');
-  const [transactions, setTransactions] = useState([]);
+  const [type, setType] = useState("income");
+  const [startDate, setStartDate] = useState("");
+  const [endDate, setEndDate] = useState("");
+  const [sortOrder, setSortOrder] = useState("asc");
+  const [keyword, setKeyword] = useState("");
+  const [sortField, setSortField] = useState("date");
+  const [transactions, setTransactions] = useState(null);
   const [loading, setLoading] = useState(false);
 
   const handleSearch = async (e) => {
     e.preventDefault();
-    console.log({type, startDate, endDate, sortOrder, keyword, sortField});
     setLoading(true);
-    try{
+    try {
       const response = await axiosConfig.post(API_ENDPOINTS.APPLY_FILTERS, {
         type,
-        startDate,
-        endDate,
+        startDate: startDate || "0001-01-01",
+        endDate: endDate || null,
         keyword,
         sortField,
-        sortOrder
+        sortOrder,
       });
-      console.log("transactions: ", response.data);
-      setTransactions(response.data);
-    }catch(error){
-      console.log('Faild to fetch transactions: ', error);
-      toast.error(error.message || "Failed to fetch transations. Please try again");
-    }finally{
+      setTransactions({ rows: response.data, type });
+    } catch (error) {
+      toast.error(
+        error.message || "Failed to fetch transations. Please try again",
+      );
+    } finally {
       setLoading(false);
     }
-  }
+  };
 
   return (
-    <div>
-      <Dashboard activeMenu="Filters">
-        <div className='my-5 mx-auto text-white'>
-          <div className='flex justify-between items-center mb-4'>
-            <h2 className='text-2xl font-semibold text-white'>Filter Transactions</h2>
-          </div>
-          <div className='card p-4 mb-4 shadow-2xl rounded-md bg-gray-900 text-gray-200 border border-gray-700'>
-            <div className='flex justify-between items-center mb-4 '>
-              <h5 className='text-lg font-semibold text-white'>Select the filters</h5>
-            </div>
-            <form className='grid grid-cols-1 sm:grid-cols-3 md:grid-cols-3 gap-4'>
-              <div>
-                <label className='block text-sm font-medium text-white mb-1' htmlFor='type'>Type</label>
-                <select value={type} id="type" className='w-full bg-gray-700 text-white border border-gray-600 px-3 py-2 rounded' onChange={(e) => setType(e.target.value)}>
-                  <option value="income">Income</option>
-                  <option value="expense">Expense</option>
-                </select>
-              </div>
-              <div>
-                <label htmlFor="startdate" className='block text-sm font-medium text-white mb-1'>Start Date</label>
-                <input value={startDate} type="date" id='startdate' className='w-full bg-gray-700 text-white border border-gray-600 rounded px-3 py-1.5' onChange={(e) => setStartDate(e.target.value)}/>
-              </div>
-              <div>
-                <label htmlFor="enddate" className='block text-sm font-medium text-white mb-1'>End Date</label>
-                <input value={endDate} type="date" id='enddate' className='w-full bg-gray-700 text-white border border-gray-600 rounded px-3 py-1.5' onChange={(e) => setEndDate(e.target.value)}/>
-              </div>
-              <div>
-                <label htmlFor="sortfield" className='block text-sm font-medium text-white mb-1'>Sort By</label>
-                <select value={sortField} id="sortfield" className='w-full bg-gray-700 text-white border border-gray-600 rounded px-3 py-2' onChange={(e) => setSortField(e.target.value)}>
-                  <option value="date">Date</option>
-                  <option value="amount">Amount</option>
-                  <option value="category">Category</option>
-                </select>
-              </div>
-              <div>
-                <label htmlFor="sortorder" className='block text-sm font-medium text-white mb-1'>Sort Order</label>
-                <select value={sortOrder} id="sortorder" className='w-full bg-gray-700 text-white border border-gray-600 rounded px-3 py-2' onChange={(e) => setSortOrder(e.target.value)}>
-                  <option value="asc">Ascending</option>
-                  <option value="desc">Descending</option>
-                </select>
-              </div>
-              <div className='sm:col-span-1 md:col-span-1 flex items-end'>
-                <div className='w-full'>
-                  <label htmlFor="keyword" className='block text-sm font-medium text-white mb-1'>Search</label>
-                  <input value={keyword} type="text" placeholder='search...' id="keyword" className='w-full rounded bg-gray-700 text-white placeholder-gray-400 border border-gray-600 px-3 py-1.5' onChange={(e) => setKeyword(e.target.value)}/>
-                </div>
-              </div>
-              
-              <div className="col-span-1 sm:col-span-2 md:col-span-3 flex justify-center">
-                <button 
-                  onClick={handleSearch} 
-                  className='w-1/4 p-3 bg-gray-500 hover:bg-emerald-600 text-white rounded-lg flex items-center justify-center cursor-pointer'
-                >Apply
-                </button>
-              </div>
-            </form>
-          </div>
-
-          <div className='card p-4 shadow-2xl bg-gray-900 text-gray-200 border border-gray-700'>
-            <div className='flex justify-between items-center mb-4 '>
-              <h5 className='text-lg font-semibold text-white'>Transactions</h5>
-            </div>
-            {transactions.length === 0 && !loading ? (
-              <p className='text-gray-300'>Select the filters and click apply to filter the transactions</p>
-            ): ""}
-            {loading ? (
-              <p className='text-gray-300'>Loading transactions</p>
-            ) : ("")}
-
-            {transactions.map((transactions) => (
-              <TransactionInfoCard 
-                key={transactions.id}
-                title={transactions.name}
-                icon={transactions.icon}
-                date={moment(transactions.date).format('Do MM YYYY')}
-                amount={transactions.amount}
-                type={type}
-                hideDeleteBtn
-              />
-            ))}
-          </div>
+    <Dashboard>
+      <div className="book">
+        <div className="bookTitle">
+          <h1>Find transactions</h1>
         </div>
-      </Dashboard>
-    </div>
-  )
-}
+        <section className="paper">
+          <form
+            onSubmit={handleSearch}
+            className="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-3 gap-4"
+          >
+            <div>
+              <label
+                className="block text-sm font-medium text-white mb-1"
+                htmlFor="type"
+              >
+                Type
+              </label>
+              <select
+                value={type}
+                id="type"
+                className="w-full bg-gray-700 text-white border border-gray-600 px-3 py-2 rounded"
+                onChange={(e) => setType(e.target.value)}
+              >
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+              </select>
+            </div>
+            <div>
+              <label
+                htmlFor="startdate"
+                className="block text-sm font-medium text-white mb-1"
+              >
+                Start Date
+              </label>
+              <input
+                value={startDate}
+                type="date"
+                id="startdate"
+                className="w-full bg-gray-700 text-white border border-gray-600 rounded px-3 py-1.5"
+                onChange={(e) => setStartDate(e.target.value)}
+              />
+            </div>
+            <div>
+              <label
+                htmlFor="enddate"
+                className="block text-sm font-medium text-white mb-1"
+              >
+                End Date
+              </label>
+              <input
+                value={endDate}
+                type="date"
+                id="enddate"
+                className="w-full bg-gray-700 text-white border border-gray-600 rounded px-3 py-1.5"
+                onChange={(e) => setEndDate(e.target.value)}
+              />
+            </div>
+            <div>
+              <label
+                htmlFor="sortfield"
+                className="block text-sm font-medium text-white mb-1"
+              >
+                Sort By
+              </label>
+              <select
+                value={sortField}
+                id="sortfield"
+                className="w-full bg-gray-700 text-white border border-gray-600 rounded px-3 py-2"
+                onChange={(e) => setSortField(e.target.value)}
+              >
+                <option value="date">Date</option>
+                <option value="amount">Amount</option>
+                <option value="category.name">Category</option>
+              </select>
+            </div>
+            <div>
+              <label
+                htmlFor="sortorder"
+                className="block text-sm font-medium text-white mb-1"
+              >
+                Sort Order
+              </label>
+              <select
+                value={sortOrder}
+                id="sortorder"
+                className="w-full bg-gray-700 text-white border border-gray-600 rounded px-3 py-2"
+                onChange={(e) => setSortOrder(e.target.value)}
+              >
+                <option value="asc">Ascending</option>
+                <option value="desc">Descending</option>
+              </select>
+            </div>
+            <div className="sm:col-span-1 md:col-span-1 flex items-end">
+              <div className="w-full">
+                <label
+                  htmlFor="keyword"
+                  className="block text-sm font-medium text-white mb-1"
+                >
+                  Search
+                </label>
+                <input
+                  value={keyword}
+                  type="text"
+                  placeholder="Transaction name"
+                  id="keyword"
+                  className="w-full rounded bg-gray-700 text-white placeholder-gray-400 border border-gray-600 px-3 py-1.5"
+                  onChange={(e) => setKeyword(e.target.value)}
+                />
+              </div>
+            </div>
 
-export default Filter
+            <button disabled={loading} className="pill sm:col-span-3">
+              {loading ? "Searching…" : "Apply filters"}
+            </button>
+          </form>
+        </section>
+        <section className="paper">
+          <h3>Results {transactions && "· " + transactions.rows.length}</h3>
+          {!transactions ? (
+            <p>Choose a transaction type and apply your filters.</p>
+          ) : transactions.rows.length ? (
+            <Rows {...transactions} />
+          ) : (
+            <p>No matches. Try a wider date range.</p>
+          )}
+        </section>
+      </div>
+    </Dashboard>
+  );
+};
+export default Filter;

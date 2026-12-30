@@ -1,17 +1,14 @@
-import React, { useEffect, useState } from 'react'
-import Dashboard from '../components/Dashboard'
-import UseUser from '../hooks/UseUser';
-import axiosConfig from '../util/axiosConfig';
-import API_ENDPOINTS from '../util/apiEndpoints';
-import toast from 'react-hot-toast';
-import ExpenseList from '../components/ExpenseList';
-import Model from '../components/Model';
-import AddExpenseForm from '../components/AddExpenseForm';
-import DeleteAlert from '../components/DeleteAlert';
-import ExpenseOverview from '../components/ExpenseOverview';
+import { useCallback, useEffect, useState } from "react";
+import Dashboard from "../components/Dashboard";
+import UseUser from "../hooks/UseUser";
+import axiosConfig from "../util/axiosConfig";
+import API_ENDPOINTS from "../util/apiEndpoints";
+import toast from "react-hot-toast";
+import RecordBook from "../components/RecordBook";
+import TransactionForm from "../components/TransactionForm";
+import DeleteAlert from "../components/DeleteAlert";
 
 const Expense = () => {
-
   UseUser();
 
   const [expenseData, setExpenseData] = useState([]);
@@ -19,69 +16,47 @@ const Expense = () => {
   const [loading, setLoading] = useState(false);
   const [openAddExpenseModel, setOpenAddExpenseModal] = useState(false);
 
-  const [openDeleteAlert, setOpenDeleteAlert] = useState({
-    show: false,
-    data: null,
-  });
+  const [pending, setPending] = useState(null);
 
-  const fetchExpenseDetails = async () => {
-    if (loading) return;
+  const fetchExpenseDetails = useCallback(async () => {
     setLoading(true);
 
     try {
       const response = await axiosConfig.get(API_ENDPOINTS.GET_ALL_EXPENSES);
       if (response.status === 200) {
-        console.log("Expense list", response.data);
         setExpenseData(response.data);
       }
     } catch (error) {
       console.error("Failed to fetch expense details:", error);
-      toast.error(error.response?.data?.message || "Failed to fetch expense details");
+      toast.error(
+        error.response?.data?.message || "Failed to fetch expense details",
+      );
     } finally {
       setLoading(false);
     }
-  }
+  }, []);
 
   // fetch categories for expense
   const fetchExpenseCategories = async () => {
     try {
-      const response = await axiosConfig.get(API_ENDPOINTS.CATEGORY_BY_TYPE("expense"));
+      const response = await axiosConfig.get(
+        API_ENDPOINTS.CATEGORY_BY_TYPE("expense"),
+      );
       if (response.status === 200) {
-        // console.log("Expense categories", response.data);
         setCategories(response.data);
       }
     } catch (error) {
       console.error("Failed to fetch expense categories:", error);
-      toast.error(error.data?.message || "Failed to fetch expense categories for this category");
+      toast.error(
+        error.data?.message ||
+          "Failed to fetch expense categories for this category",
+      );
     }
-  }
+  };
 
   // Save the Expense details
   const handleAddExpense = async (expense) => {
     const { name, amount, date, icon, categoryId } = expense;
-
-    // Validate the input fields
-    if (!name.trim()) {
-      toast.error("Please enter a valid expense name");
-      return;
-    }
-    if (!amount || isNaN(amount) || Number(amount) <= 0) {
-      toast.error("Please enter a valid expense amount");
-      return;
-    }
-    if (!date) {
-      toast.error("Please select a valid date for the expense");
-      return;
-    }
-    const today = new Date().toISOString().split('T')[0];
-    if (date > today) {
-      toast.error("Expense date cannot be in the future");
-      return;
-    }
-    if (!categoryId) {
-      toast.error("Please select a valid category for the expense");
-      return;
-    }
 
     try {
       const response = await axiosConfig.post(API_ENDPOINTS.ADD_EXPENSE, {
@@ -89,10 +64,9 @@ const Expense = () => {
         amount: Number(amount),
         date,
         icon,
-        categoryId
+        categoryId,
       });
       if (response.status === 201) {
-        console.log("Expense added successfully", response.data);
         toast.success("Expense added successfully");
         // Close the modal
         setOpenAddExpenseModal(false);
@@ -101,40 +75,31 @@ const Expense = () => {
       }
     } catch (error) {
       console.error("Failed to add expense:", error);
-      toast.error(error.response?.data?.message || "Failed to add expense");
+      return error.response?.data?.message || "Failed to add expense";
     }
-  }
+  };
 
-  // Delete expense
-  const deleteExpense = async (expenseId) => {
-
-    try {
-      await axiosConfig.delete(API_ENDPOINTS.DELETE_EXPENSE(expenseId));
-      // Close the modal
-      setOpenDeleteAlert({ show: false, data: null });
-      toast.success("Expense deleted successfully");
-      // Refresh the expense list
-      fetchExpenseDetails();
-
-    } catch (error) {
-      console.error("Failed to delete expense:", error);
-      toast.error(error.response?.data?.message || "Failed to delete expense");
-    }
-
-  }
+  const deleteExpense = async (id) => {
+    await axiosConfig.delete(API_ENDPOINTS.DELETE_EXPENSE(id));
+    setPending(null);
+    toast.success("Expense deleted successfully");
+    fetchExpenseDetails();
+  };
 
   // Download expense details as excel
   const handleDownloadExpenseDetails = async () => {
-
     try {
-      const response = await axiosConfig.get(API_ENDPOINTS.EXPENSE_EXCEL_DOWNLOAD, {
-        responseType: 'blob', // Important
-      });
+      const response = await axiosConfig.get(
+        API_ENDPOINTS.EXPENSE_EXCEL_DOWNLOAD,
+        {
+          responseType: "blob", // Important
+        },
+      );
       let filename = "Expense_Details.xlsx";
       const url = window.URL.createObjectURL(new Blob([response.data]));
-      const link = document.createElement('a');
-      link.setAttribute('href', url);
-      link.setAttribute('download', filename);
+      const link = document.createElement("a");
+      link.setAttribute("href", url);
+      link.setAttribute("download", filename);
       document.body.appendChild(link);
       link.click();
       link.parentNode.removeChild(link);
@@ -142,13 +107,14 @@ const Expense = () => {
       toast.success("Expense details downloaded successfully");
     } catch (error) {
       console.error("Failed to download expense details", error);
-      toast.error(error.response?.data?.message || "Failed to download expense details");
+      toast.error(
+        error.response?.data?.message || "Failed to download expense details",
+      );
     }
-  }
+  };
 
   // Email expense details
   const handleEmailDetails = async () => {
-
     try {
       const response = await axiosConfig.get(API_ENDPOINTS.EMAIL_EXPENSE);
       if (response.status === 200) {
@@ -156,64 +122,55 @@ const Expense = () => {
       }
     } catch (error) {
       console.error("Failed to email expense details", error);
-      toast.error(error.response?.data?.message || "Failed to email expense details");
+      toast.error(
+        error.response?.data?.message || "Failed to email expense details",
+      );
     }
-  }
+  };
 
   useEffect(() => {
     fetchExpenseDetails();
     fetchExpenseCategories();
-  }, []);
+  }, [fetchExpenseDetails]);
 
   return (
     <div>
       <Dashboard activeMenu="Expense">
-        <div className='my-5 mx-auto text-white'>
-          <div className='grid grid-cols-1 gap-6'>
-            <div>
-              {/* Overview of Expense with line chart*/}
-              <button className='add-btn bg-emerald-500 hover:bg-emerald-600 text-white h-10 px-3 py-2 rounded-lg' onClick={() => setOpenAddExpenseModal(true)}>
-                Add Expense
-              </button>
-              <ExpenseOverview transactions={expenseData} onAddExpense={() => setOpenAddExpenseModal(true)} />
-            </div>
-
-            <ExpenseList
+        <div>
+          <div className="book">
+            <RecordBook
+              type="expense"
+              loading={loading}
+              onAdd={() => setOpenAddExpenseModal(true)}
+              categories={categories}
+              onUpdated={fetchExpenseDetails}
               transactions={expenseData}
-              onDelete={(id) => setOpenDeleteAlert({ show: true, data: id })}
+              onDelete={setPending}
               onDownload={handleDownloadExpenseDetails}
               onEmail={handleEmailDetails}
             />
 
-            {/* Add Expense Model */}
-            <Model
-              isOpen={openAddExpenseModel}
-              onClose={() => setOpenAddExpenseModal(false)}
-              title="Add Expense"
-            >
-              {/* Add expense form */}
-              <AddExpenseForm
-                onAddExpense={(expense) => handleAddExpense(expense)}
+            {openAddExpenseModel && (
+              <TransactionForm
+                kind="expense"
                 categories={categories}
+                onSave={handleAddExpense}
+                onClose={() => setOpenAddExpenseModal(false)}
               />
-            </Model>
-            {/* Delete Expense Model */}
-            <Model
-              isOpen={openDeleteAlert.show}
-              onClose={() => setOpenDeleteAlert({ show: false, data: null })}
-              title="Delete Expense"
-            >
-              {/* Delete alert */}
+            )}
+            {pending && (
               <DeleteAlert
-                content={"Are you sure you want to delete this expense? This action cannot be undone."}
-                onDelete={() => deleteExpense(openDeleteAlert.data)}
+                kind="expense"
+                item={pending}
+                onDelete={deleteExpense}
+                onClose={() => setPending(null)}
               />
-            </Model>
+            )}
           </div>
         </div>
       </Dashboard>
     </div>
-  )
-}
+  );
+};
 
 export default Expense;

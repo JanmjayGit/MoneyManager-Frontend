@@ -9,7 +9,10 @@ if (!BASE_URL) {
 const CLOUDINARY_CLOUD_NAME = "dv7tllezh";
 
 const API_ENDPOINTS = {
+    FORGOT_PASSWORD: "/forgot-password",
+    RESET_PASSWORD: "/reset-password",
     LOGIN: "/login",
+    CHANGE_PASSWORD: "/profile/password",
     REGISTER: "/register",
     GET_USER_INFO: "/profile",
     GET_CATEGORIES: "/categories",
@@ -17,7 +20,8 @@ const API_ENDPOINTS = {
     UPDATE_CATEGORY: (categoryId) => `/categories/${categoryId}`,
     DELETE_CATEGORY: (categoryId) => `/categories/${categoryId}`,
     GET_ALL_INCOMES: "/incomes",
-    CATEGORY_BY_TYPE: (type) => `/categories?type=${type}`,
+    CATEGORY_BY_TYPE: (type) => `/categories/type/${type}`,
+    ENTRY_CATEGORY: (type, id) => `/${type}s/${id}/category`,
     ADD_INCOME: "/incomes",
     DELETE_INCOME: (incomeId) => `/incomes/${incomeId}`,
     INCOME_EXCEL_DOWNLOAD: "/incomes/excel/download/income",

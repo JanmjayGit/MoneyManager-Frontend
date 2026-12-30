@@ -1,0 +1,382 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+.ledger {
+  --paper: #0f0e0d;
+  --panel: #1b1a18;
+  --ink: #faf9f6;
+  --secondary: #bcbab4;
+  --rule: #353431;
+  --inverse: #fff;
+  --contrast: #111;
+  color-scheme: dark;
+  font:
+    500 15px/1.5 Inter,
+    Arial,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: var(--paper);
+  min-height: 100vh;
+  overflow-wrap: anywhere;
+}
+.ledger * {
+  min-width: 0;
+}
+.ledger .frame {
+  width: min(1320px, 92%);
+  margin: auto;
+}
+.ledger header {
+  background: linear-gradient(110deg, #ec602c, #ee7a30);
+  color: #0f0e0d;
+}
+.mast,
+.mast nav,
+.mast button,
+.mast details a,
+.balances,
+.totals,
+.overview .line,
+.period > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mast {
+  padding: 20px 0;
+  position: relative;
+  z-index: 10;
+}
+.mast .brand {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -1.4px;
+  margin-right: auto;
+}
+.mast nav {
+  gap: 0;
+}
+.mast nav a,
+.mast button,
+.mast summary,
+.overview button {
+  padding: 10px 16px;
+  border-radius: 32px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.16s;
+}
+.mast nav a:hover,
+.mast button:hover {
+  background: #0001;
+}
+.mast nav a.active,
+.mast summary,
+.overview button {
+  background: #0f0e0d;
+  color: white;
+}
+.mast button {
+  border: 1px solid;
+  gap: 8px;
+}
+.ledger :is(.mast, .overview) svg:not(.recharts-surface) {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.6;
+  flex: none;
+}
+.mast summary,
+.overview .period button,
+.mast .mobileMenu {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  width: 44px;
+  height: 44px;
+}
+.mast summary::-webkit-details-marker {
+  display: none;
+}
+.mast summary img {
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+}
+.mast details > div {
+  position: absolute;
+  right: 0;
+  top: 72px;
+  background: var(--panel);
+  color: var(--ink);
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 8px 28px #0002;
+  display: grid;
+  gap: 12px;
+  max-width: 100%;
+}
+.mast .mobileMenu {
+  display: none;
+}
+.balances {
+  justify-content: space-between;
+  padding: 48px 0 64px;
+  gap: 32px;
+  border-top: 1px solid #0002;
+}
+.balances h1 {
+  font-size: 20px;
+  letter-spacing: -0.6px;
+}
+.balances strong {
+  display: block;
+  font-size: clamp(48px, 6vw, 88px);
+  line-height: 1.12;
+  letter-spacing: -0.07em;
+  color: white;
+}
+.totals {
+  background: #0f0e0d;
+  color: #d4d2cf;
+  border-radius: 24px;
+  padding: 28px 32px;
+  gap: 32px;
+  flex-shrink: 0;
+  max-width: 52%;
+  font-size: 14px;
+}
+.totals div + div {
+  border-left: 1px solid #fff3;
+  padding-left: 32px;
+}
+.totals b {
+  display: block;
+  font-size: clamp(20px, 2vw, 32px);
+  letter-spacing: -0.04em;
+  color: white;
+  margin-top: 4px;
+}
+.ledger main {
+  padding: 32px 0 64px;
+}
+.overview,
+.overview .pair {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.overview .pair {
+  grid-template-columns: 4fr 5fr;
+}
+.overview section {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 24px;
+  padding: 28px;
+}
+.overview .line {
+  justify-content: space-between;
+}
+.overview h2 {
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+.overview .period h2 {
+  font-size: 32px;
+}
+.overview p,
+.overview small {
+  display: block;
+  color: var(--secondary);
+  margin-top: 16px;
+}
+.overview a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 14px;
+  flex: none;
+}
+.overview a:hover {
+  color: var(--secondary);
+}
+.overview button {
+  background: var(--inverse);
+  color: var(--contrast);
+}
+.overview button:hover {
+  opacity: 0.8;
+}
+.overview input,
+.overview select {
+  border: 1px solid var(--rule);
+  padding: 8px 16px;
+  border-radius: 24px;
+  background: var(--panel);
+  height: 44px;
+}
+.overview form {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  gap: 12px;
+  align-items: end;
+}
+.overview label {
+  display: grid;
+  gap: 4px;
+}
+.figure {
+  font-size: 36px;
+  letter-spacing: -0.05em;
+}
+.barRow {
+  margin: 16px 0;
+}
+.track,
+.track div {
+  height: 8px;
+  background: var(--rule);
+  border-radius: 8px;
+  margin-top: 8px;
+}
+.split {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 2fr 3fr;
+  gap: 24px;
+  padding: 16px 0;
+}
+.overview .insight,
+.salary,
+.entry {
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+}
+.entry {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  margin-top: 16px;
+}
+.entry b,
+.line b {
+  max-width: 100%;
+  text-align: right;
+}
+.overview small {
+  margin: 0;
+  font-size: 13px;
+}
+.records {
+  --color-gray-900: var(--panel);
+  --color-gray-800: var(--paper);
+  --color-gray-700: var(--rule);
+  --color-gray-400: var(--secondary);
+  --color-gray-300: var(--secondary);
+  --color-gray-200: var(--ink);
+  --color-white: var(--ink);
+  --color-emerald-500: var(--inverse);
+  --color-emerald-600: var(--inverse);
+}
+.records :is(.bg-emerald-500, .bg-emerald-600) {
+  color: var(--contrast);
+  border-radius: 32px;
+}
+.records button {
+  cursor: pointer;
+}
+@media (max-width: 1000px) {
+  .mast .mobileMenu {
+    display: grid;
+  }
+  .mast nav {
+    display: none;
+  }
+  .mast nav[data-open="true"] {
+    display: grid;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    right: 0;
+    padding: 12px;
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--rule);
+    border-radius: 20px;
+  }
+  .balances {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 28px 0 32px;
+    gap: 24px;
+  }
+  .totals {
+    max-width: none;
+  }
+  .totals > div {
+    flex: 1;
+  }
+  .overview .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .mast {
+    gap: 8px;
+    padding: 16px 0;
+  }
+  .mast .brand {
+    font-size: 19px;
+    letter-spacing: -1px;
+  }
+  .totals {
+    padding: 20px 16px;
+    gap: 12px;
+    font-size: 13px;
+  }
+  .totals div + div {
+    padding-left: 12px;
+  }
+  .totals b {
+    font-size: 18px;
+  }
+  .overview .period {
+    align-items: start;
+    flex-direction: column;
+  }
+  .overview .period h2 {
+    font-size: 26px;
+  }
+  .period > div {
+    width: 100%;
+  }
+  .period input {
+    flex: 1;
+  }
+  .overview section {
+    padding: 20px;
+  }
+  .overview h2 {
+    font-size: 20px;
+  }
+  .split {
+    grid-template-columns: 100%;
+    gap: 4px;
+  }
+  .entry {
+    grid-template-columns: auto 1fr minmax(0, auto);
+    font-size: 14px;
+    gap: 8px;
+  }
+  .entry b {
+    max-width: 132px;
+  }
+  .records .flex.justify-between {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}

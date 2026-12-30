@@ -1,277 +1,161 @@
-import React from 'react'
-import { BarChart3, Shield, PieChart, TrendingUp, TrendingDown, CheckCircle, ArrowRight, User, Menu, X } from 'lucide-react'
-import { useState } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
-import { BadgeIndianRupee, IndianRupee } from 'lucide-react'
-import Navigation from '../components/Navigation'
+import { createElement } from "react";
+import { Link } from "react-router-dom";
+import { motion as Motion } from "motion/react";
+import {
+  ArrowRight,
+  ShoppingBasket,
+  TrainFront,
+  Coffee,
+  House,
+  Wallet,
+  Signal,
+  BatteryFull,
+} from "lucide-react";
+import Public from "../components/Public";
+import Ring from "../components/Ring";
 
-const LandingPage = () => {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-
-  const navigate = useNavigate();
-  const location = useLocation();
-
-  const handleNavigation = (path) => {
-    navigate(path);
-    setIsMobileMenuOpen(false); // Close mobile menu on navigation
-  };
-
-  const features = [
-    {
-      icon: <BarChart3 className="w-8 h-8" />,
-      title: "Smart Analytics",
-      description: "Get detailed insights into your spending patterns with interactive charts and reports."
-    },
-    {
-      icon: <Shield className="w-8 h-8" />,
-      title: "Secure & Private",
-      description: "Your financial data is protected with bank-level encryption and security measures."
-    },
-    {
-      icon: <PieChart className="w-8 h-8" />,
-      title: "Visual Reports",
-      description: "Beautiful pie charts and graphs make understanding your finances simple and intuitive."
-    },
-    {
-      icon: <TrendingUp className="w-8 h-8" />,
-      title: "Track Progress",
-      description: "Monitor your financial goals and see your progress with real-time updates."
-    }
-  ]
-
-  const benefits = [
-    "Easy expense and income tracking",
-    "Beautiful visual charts and analytics",
-    "Export data to Excel anytime",
-    "Secure data encryption",
-    "Mobile-friendly responsive design",
-    "Category-based organization"
-  ]
-
+const groups = [
+  ["Housing", 12000, "#FF6200"],
+  ["Food", 6000, "#ffcd94"],
+  ["Travel", 3600, "#8ecabb"],
+  ["Other", 2400, "#afa5ef"],
+];
+const activity = [
+  [Coffee, "Coffee", "Today", "−₹180"],
+  [TrainFront, "Metro pass", "Yesterday", "−₹650"],
+  [ShoppingBasket, "Groceries", "12 May", "−₹1,260"],
+  [House, "Rent", "5 May", "−₹12,000"],
+  [Wallet, "Salary", "1 May", "+₹60,000"],
+];
+function Phone({ children, angle = 0 }) {
   return (
-    <div className="min-h-screen bg-gray-900 text-white">
-      <Navigation />
-
-      {/* Hero Section */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto text-center">
-          <h1 className="text-4xl md:text-6xl font-bold text-white mb-6">
-            Take Control of Your
-            <span className="block text-emerald-500">
-              Finances
-            </span>
-          </h1>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto mb-8 leading-relaxed">
-            Your foundation for secure, intelligent financial management. Effortlessly
-            track your income and expenses to achieve your financial goals.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button
-              onClick={() => handleNavigation('/signup')}
-              className="bg-emerald-500 hover:bg-emerald-600 text-white px-8 py-4 rounded-lg text-lg font-semibold transition-all duration-300"
-            >
-              Start Tracking for Free
-            </button>
-            <button
-              onClick={() => handleNavigation('/about')}
-              className="bg-gray-800 border-2 border-emerald-500 text-emerald-500 px-8 py-4 rounded-lg text-lg font-semibold transition-colors duration-200 flex items-center justify-center gap-2"
-            >
-              Learn More <ArrowRight className="w-5 h-5" />
-            </button>
-          </div>
+    <Motion.article
+      className="phone"
+      initial={{ y: 52, opacity: 0, rotate: 0 }}
+      whileInView={{ y: 0, opacity: 1, rotate: angle }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.65, ease: "easeOut" }}
+    >
+      <div className="status">
+        9:41
+        <i />
+        <Signal size={14} />
+        <BatteryFull size={18} />
+      </div>
+      {children}
+    </Motion.article>
+  );
+}
+export default function LandingPage() {
+  return (
+    <Public>
+      <section className="pitch">
+        <Motion.h1
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+        >
+          Where did <em>your</em>
+          <br />
+          money go?
+        </Motion.h1>
+        <p>
+          Follow every rupee from payday to month end. See what you earned,
+          where you spent it and how much you kept.
+        </p>
+        <div className="actions">
+          <Link className="pill" to="/signup">
+            Start tracking <ArrowRight size={20} />
+          </Link>
+          <a href="#preview" className="pill pale">
+            See a sample month
+          </a>
         </div>
       </section>
-
-      {/* Dashboard Preview */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-900">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-white mb-4">See Your Finances at a Glance</h2>
-            <p className="text-xl text-gray-300">Powerful dashboard with everything you need</p>
-          </div>
-
-          {/* show Dashboard */}
-          <div className="bg-gray-800 rounded-2xl p-8 shadow-lg">
-            <div className="bg-slate-900 rounded-lg p-4 mb-6">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center space-x-3">
-                  <div className="w-8 h-8 bg-emerald-600 rounded-lg flex items-center justify-center">
-                    <BadgeIndianRupee className="w-5 h-5 text-white" />
-                  </div>
-                  <span className="text-emerald-500 font-semibold">MoneyManager</span>
-                </div>
-                <div className="flex items-center space-x-4">
-                  <span className="text-white text-sm">Janmjay</span>
-                  <div className="w-8 h-8 bg-gray-600 rounded-full flex items-center justify-center">
-                    <User className="w-4 h-4 text-white" />
-                  </div>
-                </div>
-              </div>
+      <figure id="preview">
+        <figcaption>Sample dashboard · May</figcaption>
+        <div className="phones">
+          <Phone angle={-7}>
+            <h3>Monthly overview</h3>
+            <div className="miniBalance">
+              Saved in May<strong>₹36,000</strong>
             </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-              <div className="bg-gray-900 p-6 rounded-xl shadow-md border border-gray-700">
-                <div className="flex items-center space-x-4">
-                  <div className="w-12 h-12 bg-emerald-600 rounded-full flex items-center justify-center">
-                    <IndianRupee className="w-6 h-6 text-white" />
-                  </div>
-                  <div>
-                    <p className="text-sm text-gray-300">Total Balance</p>
-                    <p className="text-xl font-bold text-white">₹84,200</p>
-                  </div>
+            {[
+              ["Income", "₹60,000", 100],
+              ["Expenses", "₹24,000", 40],
+              ["Savings", "₹36,000", 60],
+            ].map(([label, value, width]) => (
+              <div key={label} className="metric">
+                <div>
+                  {label}
+                  <b>{value}</b>
                 </div>
-              </div>
-              <div className="bg-gray-900 p-6 rounded-xl shadow-md border border-gray-700">
-                <div className="flex items-center space-x-4">
-                  <div className="w-12 h-12 bg-emerald-600 rounded-full flex items-center justify-center">
-                    <TrendingUp className="w-6 h-6 text-white" />
-                  </div>
-                  <div>
-                    <p className="text-sm text-gray-300">Total Income</p>
-                    <p className="text-xl font-bold text-white">₹1,85,000</p>
-                  </div>
+                <div className="rail">
+                  <i style={{ width: width + "%" }} />
                 </div>
-              </div>
-              <div className="bg-gray-900 p-6 rounded-xl shadow-md border border-gray-700">
-                <div className="flex items-center space-x-4">
-                  <div className="w-12 h-12 bg-red-600 rounded-full flex items-center justify-center">
-                    <TrendingDown className="w-6 h-6 text-white" />
-                  </div>
-                  <div>
-                    <p className="text-sm text-gray-300">Total Expense</p>
-                    <p className="text-xl font-bold text-white">₹1,00,800</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div className="bg-gray-900 p-6 rounded-xl shadow-md border border-gray-700">
-                <h3 className="text-lg font-semibold text-white mb-4">Recent Transactions</h3>
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center space-x-3">
-                      <div className="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center">
-                        <span className="text-sm">💻</span>
-                      </div>
-                      <div>
-                        <p className="font-medium text-white">Freelance</p>
-                        <p className="text-sm text-gray-300">10th Jul 2025</p>
-                      </div>
-                    </div>
-                    <span className="text-green-600 font-semibold">+ ₹8,000</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center space-x-3">
-                      <div className="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center">
-                        <span className="text-sm">🚕</span>
-                      </div>
-                      <div>
-                        <p className="font-medium text-white">Uber</p>
-                        <p className="text-sm text-gray-300">12th Jul 2025</p>
-                      </div>
-                    </div>
-                    <span className="text-red-600 font-semibold">- ₹300</span>
-                  </div>
-                </div>
-              </div>
-              <div className="bg-gray-900 p-6 rounded-xl shadow-md border border-gray-700">
-                <h3 className="text-lg font-semibold text-white mb-4">Financial Overview</h3>
-                <div className="w-32 h-32 mx-auto bg-emerald-600 rounded-full flex items-center justify-center">
-                  <div className="w-20 h-20 bg-gray-900 rounded-full flex items-center justify-center border border-gray-700">
-                    <div className="text-center">
-                      <p className="text-xs text-gray-300">Total Balance</p>
-                      <p className="text-sm font-bold text-white">₹84,200</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Features Section */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-900">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold text-white mb-4">Everything You Need</h2>
-            <p className="text-xl text-gray-300 max-w-2xl mx-auto">
-              Powerful features designed to make financial management effortless and insightful.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {features.map((feature, index) => (
-              <div key={index} className="bg-gray-900 rounded-xl shadow-lg p-8 text-center hover:shadow-xl transition-shadow duration-300 border border-gray-700">
-                <div className="w-16 h-16 bg-emerald-600 rounded-xl flex items-center justify-center mx-auto mb-4 text-white">
-                  {feature.icon}
-                </div>
-                <h3 className="text-xl font-bold text-white mb-4">{feature.title}</h3>
-                <p className="text-gray-300 leading-relaxed">{feature.description}</p>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-900">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl font-bold text-white mb-6">Ready to Take Control of Your Finances?</h2>
-          <p className="text-xl text-gray-300 mb-8">
-            Start your journey toward better money management today. It's completely free to get started.
-          </p>
-          <button
-            onClick={() => handleNavigation('/signup')}
-            className="bg-emerald-500 hover:bg-emerald-600 text-white px-10 py-4 rounded-lg text-lg font-semibold transition-all duration-300"
-          >
-            Get Started Now
-          </button>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="bg-gray-900 py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
-            <div className="col-span-1 md:col-span-2">
-              <div className="flex items-center space-x-3 mb-4">
-                <div className="w-10 h-10 bg-emerald-600 rounded-lg flex items-center justify-center">
-                  <BadgeIndianRupee className="w-6 h-6 text-white" />
+            <p>60% of income saved</p>
+          </Phone>
+          <Phone>
+            <h3>Spending by category</h3>
+            <Ring groups={groups} />
+            {groups.map(([label, value, color]) => (
+              <div key={label} className="miniRow">
+                <i style={{ background: color }} />
+                {label}
+                <b>₹{value.toLocaleString("en-IN")}</b>
+              </div>
+            ))}
+          </Phone>
+          <Phone angle={7}>
+            <h3>Recent transactions</h3>
+            {activity.map(([Icon, label, date, value]) => (
+              <div className="miniRow" key={label}>
+                {createElement(Icon, { size: 18 })}
+                <div>
+                  {label}
+                  <small>{date}</small>
                 </div>
-                <span className="text-xl font-bold text-emerald-500">MoneyManager</span>
+                <b>{value}</b>
               </div>
-              <p className="text-gray-400 mb-4">
-                Simplifying personal finance management for everyone.
-
-              </p>
-              <p className='text-gray-400 -mt-4'>Take control of your financial future today.</p>
-            </div>
-            <div>
-              {/* <h4 className="text-white font-semibold mb-4">Quick Links</h4> */}
-              <div className="space-y-2">
-                <button onClick={() => handleNavigation('/about')} className="block text-gray-400 hover:text-white transition-colors w-full text-left">About Us</button>
-                <button onClick={() => handleNavigation('/contact')} className="block text-gray-400 hover:text-white transition-colors w-full text-left">Contact</button>
-                <button onClick={() => handleNavigation('/login')} className="block text-gray-400 hover:text-white transition-colors w-full text-left">Login</button>
-                <button onClick={() => handleNavigation('/signup')} className="block text-gray-400 hover:text-white transition-colors w-full text-left">Sign Up</button>
-              </div>
-            </div>
-            <div>
-              <h4 className="text-white font-semibold mb-4">Support</h4>
-              <div className="space-y-2">
-                <p className="text-gray-400">support@moneymanager.com</p>
-                <p className="text-gray-400">+91 99XXXXXX45</p>
-              </div>
-            </div>
-          </div>
-          <div className="border-t border-gray-800 mt-8 pt-8 text-center">
-            <p className="text-gray-400">&copy; 2025 MoneyManager. All rights reserved.</p>
-          </div>
+            ))}
+          </Phone>
         </div>
-      </footer>
-    </div>
-  )
+      </figure>
+      <section className="steps">
+        <h2>
+          From receipts
+          <br />
+          to a monthly report.
+        </h2>
+        <div>
+          <h3>Record a payment</h3>
+          <p>Add a purchase or income with its date and category.</p>
+          <h3>Compare months</h3>
+          <p>
+            Find your biggest expense category and see how it changed since last
+            month.
+          </p>
+          <h3>Keep a copy</h3>
+          <p>
+            Download your entries as an Excel file or email them to yourself.
+          </p>
+        </div>
+      </section>
+      <section className="closing">
+        <h2>
+          What’s left
+          <br /> <em>after payday?</em>
+        </h2>
+        <div className="actions">
+          <Link to="/signup" className="pill">
+            Create account <ArrowRight />
+          </Link>
+          <Link className="pill pale" to="/login">
+            Sign in
+          </Link>
+        </div>
+      </section>
+    </Public>
+  );
 }
-
-export default LandingPage

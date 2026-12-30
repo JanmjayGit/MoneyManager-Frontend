@@ -11,7 +11,7 @@ const axiosConfig = axios.create({
 
 
 // doen not require autrhorization
-const excludeEndpoints = ["/login", "/register", "/status", "/activate", "/health"];
+const excludeEndpoints = ["/forgot-password", "/reset-password", "/login", "/register", "/status", "/activate", "/health"];
 
 // request interceptors
 axiosConfig.interceptors.request.use((config) => {

@@ -1,0 +1,293 @@
+body:has(.entryDialog[open]) {
+  overflow: hidden;
+}
+.entryDialog {
+  --accent: #a9a0ee;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 28px;
+  width: min(512px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 32px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 24px 72px #0006;
+}
+.entryDialog[data-kind="income"] {
+  --accent: #56bba1;
+}
+.entryDialog[data-kind="expense"] {
+  --accent: #c25bbc;
+}
+.entryDialog::backdrop {
+  background: #080705b8;
+  backdrop-filter: blur(5px);
+}
+.entryHeading,
+.entryHeading span,
+.entryHeading button,
+.entryPicker > button,
+.entryPicker > button span,
+.entryActions,
+.amountField span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.entryHeading {
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 22px;
+}
+.entryHeading h2 {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+}
+.entryHeading span,
+.entryHeading button,
+.entryPicker > button span {
+  width: 40px;
+  height: 40px;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--paper);
+  flex: none;
+}
+.entryHeading span {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.entryHeading button {
+  margin-left: auto;
+  color: var(--secondary);
+}
+.entryDialog form > fieldset,
+.entryFields {
+  display: grid;
+  gap: 20px;
+}
+.entryDialog fieldset {
+  padding: 0;
+  border: 0;
+  margin: 0;
+}
+.entryDialog form > fieldset > label,
+.entryFields label {
+  display: grid;
+  gap: 8px;
+}
+.entryDialog label,
+.entryDialog legend {
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--secondary);
+}
+.entryFields,
+.typeChoice > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.entryDialog .amountField span {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  padding: 10px 16px;
+  color: var(--accent);
+  font-size: 28px;
+  font-weight: 600;
+}
+.ledger .entryDialog .amountField input[type="number"] {
+  border: 0;
+  background: none;
+  outline: none;
+  padding: 0;
+  font-size: 34px;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  appearance: textfield;
+}
+.amountField input::-webkit-inner-spin-button,
+.amountField input::-webkit-outer-spin-button {
+  appearance: none;
+}
+.ledger .entryDialog .entryFields :is(select, input[type="date"]) {
+  height: 50px;
+  padding-inline: 12px;
+}
+.ledger .entryDialog :is(label > input:not([type="radio"]), select):focus,
+.amountField span:focus-within,
+.typeChoice label:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.typeChoice > div {
+  background: var(--paper);
+  border-radius: 16px;
+  padding: 5px;
+  gap: 4px;
+  margin-top: 8px;
+  border: 1px solid var(--rule);
+}
+.typeChoice label {
+  position: relative;
+  cursor: pointer;
+  text-align: center;
+  border-radius: 12px;
+  padding: 12px 4px;
+}
+.typeChoice input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.typeChoice label:has(:checked) {
+  color: var(--ink);
+  background: var(--rule);
+}
+.typeChoice label:before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #56bba1;
+  margin-right: 8px;
+}
+.typeChoice label:last-child:before {
+  background: #c25bbc;
+}
+.entryPicker > button {
+  width: 100%;
+  font-size: 14px;
+}
+.entryPicker > button span {
+  color: var(--secondary);
+  border: 1px dashed #605c57;
+  font-size: 20px;
+}
+.entryPicker small {
+  font-size: 13px;
+  color: var(--secondary);
+  margin-left: auto;
+}
+.entryPicker [aria-expanded="true"] svg:last-child {
+  transform: rotate(180deg);
+}
+.entryPicker .EmojiPickerReact {
+  margin-top: 12px;
+  --epr-bg-color: var(--paper);
+  --epr-category-label-bg-color: var(--panel);
+  --epr-picker-border-color: var(--rule);
+}
+.entryActions {
+  justify-content: flex-end;
+  border-top: 1px solid var(--rule);
+  margin-top: 24px;
+  padding-top: 20px;
+}
+.entryActions button {
+  border-radius: 32px;
+  border: 1px solid var(--rule);
+  padding: 12px 22px;
+  font-weight: 600;
+}
+.entryActions button[type="submit"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.entryDialog button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.entryActions button:hover,
+.entryHeading button:hover {
+  opacity: 0.82;
+}
+.entryDialog a {
+  text-decoration: underline;
+}
+.entryDialog [role="alert"] {
+  margin-top: 16px;
+  font-size: 14px;
+  color: #ffafa6;
+}
+@media (max-width: 480px) {
+  .entryDialog {
+    padding: 20px;
+    border-radius: 24px;
+  }
+  .entryHeading h2 {
+    font-size: 22px;
+  }
+  .entryFields {
+    grid-template-columns: 100%;
+    gap: 16px;
+  }
+  .entryDialog form > fieldset {
+    gap: 16px;
+  }
+  .entryActions button {
+    padding-inline: 16px;
+    font-size: 14px;
+  }
+  .entryActions {
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .entryPicker > button {
+    gap: 8px;
+  }
+}
+
+.entryDialog[data-kind="delete"] {
+  --accent: #ff897e;
+}
+.deletePreview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: var(--paper);
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--rule);
+  overflow-wrap: anywhere;
+}
+.deletePreview strong {
+  font-size: 17px;
+  letter-spacing: -0.025em;
+}
+.deletePreview small {
+  display: block;
+  color: var(--secondary);
+  margin-top: 4px;
+  font-size: 13px;
+}
+.deletePreview b {
+  font-size: 20px;
+  letter-spacing: -0.035em;
+}
+.deleteWarning {
+  margin-top: 16px;
+  color: var(--secondary);
+  line-height: 1.55;
+}
+.entryActions .confirmDelete {
+  background: #bc382d;
+  border-color: transparent;
+  color: white;
+}
+.entryActions .confirmDelete:hover {
+  opacity: 1;
+  background: #a72d24;
+}
+.entryActions button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}

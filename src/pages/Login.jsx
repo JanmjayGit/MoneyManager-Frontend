@@ -1,12 +1,12 @@
-import React, { useState, useContext } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
-import Input from '../components/Input';
-import { validateEmail } from '../util/Validation';
-import axiosConfig from '../util/axiosConfig';
-import API_ENDPOINTS from '../util/apiEndpoints';
-import { LoaderCircle } from 'lucide-react';
-import { AppContext } from '../context/AppContext';
-import login_image from '../assets/login_image.jpeg';
+import Public from "../components/Public";
+import { useState, useContext } from "react";
+import { useNavigate, Link } from "react-router-dom";
+import Input from "../components/Input";
+import { validateEmail } from "../util/Validation";
+import axiosConfig from "../util/axiosConfig";
+import API_ENDPOINTS from "../util/apiEndpoints";
+import { LoaderCircle } from "lucide-react";
+import { AppContext } from "../context/AppContext";
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -18,7 +18,6 @@ const Login = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setIsLoading(true);
 
     if (!validateEmail(email)) {
       setError("Please enter your valid email");
@@ -29,10 +28,14 @@ const Login = () => {
       return;
     }
 
+    setIsLoading(true);
     setError("");
 
     try {
-      const response = await axiosConfig.post(API_ENDPOINTS.LOGIN, { email, password });
+      const response = await axiosConfig.post(API_ENDPOINTS.LOGIN, {
+        email,
+        password,
+      });
       const { token, user } = response.data;
       if (token) {
         localStorage.setItem("token", token);
@@ -53,66 +56,58 @@ const Login = () => {
   };
 
   return (
-    <div className="h-screen w-full flex items-center justify-center bg-gray-800">
-      {/* Gray background wrapper */}
-      <div className="max-w-5xl w-full min-h-[600px] bg-gray-900 text-gray-200 rounded-xl shadow-lg overflow-hidden grid grid-cols-1 md:grid-cols-2 border border-gray-700">
+    <Public
+      title="Welcome"
+      accent="back."
+      copy="Sign in to check your balance and pick up where you left off."
+      heading="Sign in"
+    >
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <Input
+          value={email}
+          onChange={(target) => setEmail(target.value)}
+          label="Email Address"
+          placeholder="yourname@example.com"
+          type="text"
+        />
+        <Input
+          value={password}
+          onChange={(target) => setPassword(target.value)}
+          label="Password"
+          placeholder="********"
+          type="password"
+        />
 
-        {/* Left Side - Form */}
-        <div className="p-10 flex flex-col justify-center">
-          <h3 className="text-3xl font-bold text-white mb-2 text-left">Welcome Back</h3>
-          <p className="text-sm text-gray-300 mb-8 text-left">
-            It’s great to see you again your space is waiting.
-          </p>
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <Input
-              value={email}
-              onChange={(target) => setEmail(target.value)}
-              label="Email Address"
-              placeholder="yourname@example.com"
-              type="text"
-            />
-            <Input
-              value={password}
-              onChange={(target) => setPassword(target.value)}
-              label="Password"
-              placeholder="********"
-              type="password"
-            />
-
-            {error && <p className="text-red-500 text-sm text-center mt-2">{error}</p>}
-
-            <button
-              type="submit"
-              disabled={isLoading}
-              className={`w-full px-6 py-3 flex justify-center items-center gap-2 
-               bg-emerald-500 hover:bg-emerald-600 text-white font-medium rounded-lg 
-                shadow-md transition-all duration-300
-                 ${isLoading ? 'opacity-50 cursor-not-allowed' : ''}`}
-            >
-              {isLoading ? (
-                <>
-                  <LoaderCircle className="animate-spin w-5 h-5" size={20} />
-                  Logging in...
-                </>
-              ) : (
-                "Sign In"
-              )}
-            </button>
-
-            <p className="text-sm text-gray-300 text-center mt-4">
-              Don't have an account?
-              <Link to="/signup" className="text-emerald-500 hover:underline ml-1">Sign up</Link>
-            </p>
-          </form>
+        <div className="text-right text-sm">
+          <Link to="/forgot-password">Forgot password?</Link>
         </div>
+        {error && (
+          <p className="text-red-500 text-sm text-center mt-2">{error}</p>
+        )}
 
-        {/* Right Side - Image */}
-        <div className="hidden md:flex items-center justify-center bg-gray-700">
-          <img src={login_image} alt="Login Illustration" className="w-full h-full object-cover" />
-        </div>
-      </div>
-    </div>
+        <button
+          type="submit"
+          disabled={isLoading}
+          className="w-full px-6 py-3 flex justify-center items-center gap-2 font-medium"
+        >
+          {isLoading ? (
+            <>
+              <LoaderCircle className="animate-spin w-5 h-5" size={20} />
+              Logging in...
+            </>
+          ) : (
+            "Sign In"
+          )}
+        </button>
+
+        <p className="text-sm text-gray-300 text-center mt-4">
+          Don't have an account?
+          <Link to="/signup" className="text-emerald-500 hover:underline ml-1">
+            Sign up
+          </Link>
+        </p>
+      </form>
+    </Public>
   );
 };
-
 export default Login;
