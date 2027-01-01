@@ -33,10 +33,6 @@ const Category = () => {
         setCategories(response.data);
       }
     } catch (error) {
-      console.error(
-        "Failed to fetch categories. Please try again later:",
-        error,
-      );
       toast.error(error.message);
     } finally {
       setLoading(false);

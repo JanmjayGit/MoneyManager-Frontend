@@ -27,7 +27,7 @@ const Expense = () => {
         setExpenseData(response.data);
       }
     } catch (error) {
-      console.error("Failed to fetch expense details:", error);
+      console.error("Failed to fetch expense details:");
       toast.error(
         error.response?.data?.message || "Failed to fetch expense details",
       );
@@ -46,7 +46,7 @@ const Expense = () => {
         setCategories(response.data);
       }
     } catch (error) {
-      console.error("Failed to fetch expense categories:", error);
+      console.error("Failed to fetch expense categories:");
       toast.error(
         error.data?.message ||
           "Failed to fetch expense categories for this category",
@@ -74,7 +74,7 @@ const Expense = () => {
         fetchExpenseDetails();
       }
     } catch (error) {
-      console.error("Failed to add expense:", error);
+      console.error("Failed to add expense:");
       return error.response?.data?.message || "Failed to add expense";
     }
   };
@@ -106,7 +106,7 @@ const Expense = () => {
       window.URL.revokeObjectURL(url);
       toast.success("Expense details downloaded successfully");
     } catch (error) {
-      console.error("Failed to download expense details", error);
+      console.error("Failed to download expense details");
       toast.error(
         error.response?.data?.message || "Failed to download expense details",
       );
@@ -121,7 +121,7 @@ const Expense = () => {
         toast.success("Expense details emailed successfully");
       }
     } catch (error) {
-      console.error("Failed to email expense details", error);
+      console.error("Failed to email expense details");
       toast.error(
         error.response?.data?.message || "Failed to email expense details",
       );

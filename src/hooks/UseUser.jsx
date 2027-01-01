@@ -22,8 +22,8 @@ const UseUser = () => {
                     setUser(response.data);
                 } 
                 
-            }catch(error){
-                console.error("Error fetching user info:", error);
+            }catch{
+                console.error("Error fetching user info.");
                 if(isMounted) {
                     clearUser();
                     navigate("/login");

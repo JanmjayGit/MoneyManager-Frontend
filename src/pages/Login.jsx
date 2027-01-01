@@ -47,7 +47,7 @@ const Login = () => {
       if (err.response && err.response.data.message) {
         setError(err.response.data.message);
       } else {
-        console.error("Something went wrong", err);
+        console.error("Something went wrong");
         setError(err.message);
       }
     } finally {

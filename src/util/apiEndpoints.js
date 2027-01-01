@@ -1,12 +1,6 @@
-const BASE_URL = import.meta.env.VITE_API_URL;
+const BASE_URL = "/api/v1.0";
 
-// Validate BASE_URL
-if (!BASE_URL) {
-    console.error('VITE_API_URL is not defined in environment variables');
-}
-
-
-const CLOUDINARY_CLOUD_NAME = "dv7tllezh";
+const CLOUDINARY_CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
 
 const API_ENDPOINTS = {
     FORGOT_PASSWORD: "/forgot-password",

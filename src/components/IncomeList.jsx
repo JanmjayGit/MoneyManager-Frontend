@@ -14,8 +14,8 @@ const IncomeList = ({ transactions, onDelete, onDownload, onEmail }) => {
         setLoading(true);
         try {
             await onEmail();
-        } catch (error) {
-            console.error("Failed to email income data:", error);
+        } catch {
+            console.error("Failed to email income data.");
         } finally {
             setLoading(false);
         }
@@ -26,8 +26,8 @@ const IncomeList = ({ transactions, onDelete, onDownload, onEmail }) => {
         setLoading(true);
         try {
             await onDownload();
-        } catch (error) {
-            console.error("Failed to download income data:", error);
+        } catch {
+            console.error("Failed to download income data.");
         } finally {
             setLoading(false);
         }

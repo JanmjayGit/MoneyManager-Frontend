@@ -23,10 +23,11 @@ npm install
 Create `.env.local` in the frontend root, alongside `package.json`.
 
 ```dotenv
-VITE_API_URL=http://localhost:8080/api/v1.0
+API_BASE_URL=http://localhost:8080/api/v1.0
+VITE_CLOUDINARY_CLOUD_NAME=your_cloud_name
 ```
 
-If you already have a running backend, use its origin followed by `/api/v1.0` and skip to step 3. Vite exposes this value to the browser. Keep database credentials, signing secrets and SMS keys on the server.
+If you already have a running backend, use its origin followed by `/api/v1.0` and skip to step 3. Vite proxies browser requests from `/api/v1.0` to this address. Restart Vite after changing it. Keep database credentials, signing secrets and SMS keys on the server.
 
 <details>
 <summary>Run the backend locally with Java 21, PostgreSQL and Brevo</summary>
@@ -167,7 +168,9 @@ To correct an import, select the category beneath the entry name in Income or Ex
 | `npm run build` | Produce the production bundle in `dist/` |
 | `npm run preview` | Serve the existing build locally |
 
-On Vercel, import the frontend repository, set `VITE_API_URL` to your HTTPS API base including `/api/v1.0`, build with `npm run build` and publish `dist`. The included [Vercel configuration](vercel.json) supports direct visits to nested routes. On other hosts, route unknown application paths to `/index.html`.
+For profile image uploads, set `VITE_CLOUDINARY_CLOUD_NAME` in Vercel before building. The cloud name is public. Keep the Cloudinary API secret on the server.
+
+On Vercel, import the frontend repository, set `API_BASE_URL` to your HTTPS API base including `/api/v1.0`, build with `npm run build` and publish `dist`. The included [Vercel configuration](vercel.json) supports direct visits to nested routes. On other hosts, proxy `/api/v1.0/*` to the backend before routing application paths to `/index.html`. The proxy accepts the legacy `VITE_API_URL` setting as a fallback.
 
 Set the backend's `FRONTEND_URL` and `BACKEND_URL` to the deployed origins. Verify email links and refresh a protected page after signing in. Rebuild the frontend whenever the API base changes.
 

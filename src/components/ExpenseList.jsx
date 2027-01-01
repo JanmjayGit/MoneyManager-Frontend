@@ -13,8 +13,8 @@ const ExpenseList = ({ transactions, onDelete, onDownload, onEmail }) => {
         setLoading(true);
         try {
             await onEmail();
-        } catch (error) {
-            console.error("Failed to email expense data:", error);
+        } catch {
+            console.error("Failed to email expense data.");
         } finally {
             setLoading(false);
         }
@@ -25,8 +25,8 @@ const ExpenseList = ({ transactions, onDelete, onDownload, onEmail }) => {
         setLoading(true);
         try {
             await onDownload();
-        } catch (error) {
-            console.error("Failed to download expense data:", error);
+        } catch {
+            console.error("Failed to download expense data.");
         } finally {
             setLoading(false);
         }

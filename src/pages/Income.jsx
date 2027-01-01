@@ -27,7 +27,7 @@ const Income = () => {
         setIncomeData(response.data);
       }
     } catch (error) {
-      console.error("Failed to fetch income details:", error);
+      console.error("Failed to fetch income details:");
       toast.error(
         error.response?.data?.message || "Failed to fetch income details",
       );
@@ -46,7 +46,7 @@ const Income = () => {
         setCategories(response.data);
       }
     } catch (error) {
-      console.error("Failed to fetch income categories:", error);
+      console.error("Failed to fetch income categories:");
       toast.error(
         error.data?.message ||
           "Failed to fetch income categories for this category",
@@ -74,7 +74,7 @@ const Income = () => {
         fetchIncomeDetails();
       }
     } catch (error) {
-      console.error("Failed to add income:", error);
+      console.error("Failed to add income:");
       return error.response?.data?.message || "Failed to add income";
     }
   };
@@ -106,7 +106,7 @@ const Income = () => {
       window.URL.revokeObjectURL(url);
       toast.success("Income details downloaded successfully");
     } catch (error) {
-      console.error("Failed to download income details", error);
+      console.error("Failed to download income details");
       toast.error(
         error.response?.data?.message || "Failed to download income details",
       );
@@ -121,7 +121,7 @@ const Income = () => {
         toast.success("Income details emailed successfully");
       }
     } catch (error) {
-      console.error("Failed to email income details", error);
+      console.error("Failed to email income details");
       toast.error(
         error.response?.data?.message || "Failed to email income details",
       );

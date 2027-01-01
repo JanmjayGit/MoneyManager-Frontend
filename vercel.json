@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/api/v1.0/:route*",
+      "destination": "/api/proxy?route=:route*"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
